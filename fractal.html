@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P5.js Fractal</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+        }
+        canvas {
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 科赫曲线分形
+        function setup() {
+            createCanvas(800, 400);
+            background(255);
+            stroke(0);
+            strokeWeight(2);
+        }
+
+        function draw() {
+            background(255);
+            translate(50, height / 2);
+            koch(700, 5);
+            noLoop();
+        }
+
+        function koch(len, level) {
+            if (level === 0) {
+                line(0, 0, len, 0);
+                translate(len, 0);
+            } else {
+                len /= 3;
+                koch(len, level - 1);
+                rotate(-PI / 3);
+                koch(len, level - 1);
+                rotate(2 * PI / 3);
+                koch(len, level - 1);
+                rotate(-PI / 3);
+                koch(len, level - 1);
+            }
+        }
+    </script>
+</body>
+</html>

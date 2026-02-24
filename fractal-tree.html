@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P5.js Fractal Tree</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+        }
+        canvas {
+            border: 1px solid #ccc;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <label for="zoomSlider">缩放级别：</label>
+        <input type="range" id="zoomSlider" min="0.1" max="3" step="0.1" value="1">
+        <span id="zoomValue">1.0</span>
+    </div>
+    <script>
+        // 递归树分形
+        let zoomLevel = 1.0;
+        const initialBranchLength = 120;
+        
+        function setup() {
+            createCanvas(800, 600);
+            angleMode(DEGREES);
+            
+            // 添加滑块事件监听器
+            const zoomSlider = document.getElementById('zoomSlider');
+            const zoomValue = document.getElementById('zoomValue');
+            
+            zoomSlider.addEventListener('input', function() {
+                zoomLevel = parseFloat(this.value);
+                zoomValue.textContent = zoomLevel.toFixed(1);
+                redraw();
+            });
+        }
+
+        function draw() {
+            background(51);
+            stroke(255);
+            translate(width / 2, height);
+            scale(zoomLevel);
+            branch(initialBranchLength);
+        }
+
+        function branch(len) {
+            line(0, 0, 0, -len);
+            translate(0, -len);
+            
+            if (len > 4) {
+                // 右分支
+                push();
+                rotate(30);
+                branch(len * 0.7);
+                pop();
+                
+                // 左分支
+                push();
+                rotate(-30);
+                branch(len * 0.7);
+                pop();
+                
+                // 中间分支
+                push();
+                rotate(0);
+                branch(len * 0.7);
+                pop();
+            }
+        }
+    </script>
+</body>
+</html>
